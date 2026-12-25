@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Zita SAMBA SABU – Ingénieure IA & Data Science</title>
+<meta name="claude:search" content="Portfolio personnel de Zita SAMBA SABU, ingénieure en intelligence artificielle et data science. On y navigue entre huit pages animées, avec une page services et des sections sombres à effet aurore, six thèmes de couleurs au choix, un portrait illustré en en-tête et un fond de toile d’araignée animée, qui ondule, réagit à la souris et sur laquelle une araignée descend au fil du défilement : accueil avec une démo de clustering interactive, à propos avec la méthode de travail, projets filtrables avec cinq mini-jeux jouables avec leurs règles, des bannières animées de data science et d’IA sur chaque page, compétences, parcours, actualité avec recherche et catégories, et contact avec questions fréquentes. Style sobre de carnet de laboratoire, clair ou sombre.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!-- Navigation, choix du theme et choix de la langue. -->
+<div id="pb"></div><header><div class="bar">
+<a class="logo" href="accueil.html">Zita SAMBA SABU</a>
+<nav aria-label="Navigation principale" id="nav">
+<a href="accueil.html">Accueil</a><a href="About.html">À propos</a><a href="projets.html">Projets</a><a href="competences.html">Compétences</a><a href="parcours.html">Parcours</a><a href="services.html">Services</a><a href="actualite.html">Actualité</a><a href="contact.html">Contact</a>
+</nav>
+<div class="sw" id="sw" role="group" aria-label="Thème de couleurs"></div><div class="lg2" id="lg" role="group" aria-label="Langue"><button type="button" data-l="fr" aria-pressed="true">FR</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+</div></header>
+<!-- Gabarit partage pour conserver rendu et interactions d origine. -->
+<main>
+<!-- Contenu de la page accueil. -->
+<section id="accueil" class="hero">
+<h1>Des données qui apprennent à décider.</h1>
+<p class="lead">Je suis Zita SAMBA SABU, ingénieure en intelligence artificielle et data science. Je conçois des modèles fiables, de l’exploration des données jusqu’à la mise en production.</p>
+<a class="btn" href="projets.html">Voir mes projets</a> <a class="btn alt" href="contact.html">Me contacter</a>
+<div class="lab">
+<div class="lab-h"><p>Démo : un algorithme k-means regroupe les points en temps réel. Cliquez dans la zone pour ajouter une donnée.</p>
+<div class="ctl"><label style="display:flex;gap:.5rem;align-items:center;font-weight:500">Groupes : <input type="range" id="k" min="2" max="6" value="3" style="padding:0;border:0"><output id="kv">3</output></label>
+<button class="chip" id="reset" type="button">Régénérer</button></div></div>
+<canvas id="cv" role="img" aria-label="Nuage de points colorés par groupe, mis à jour par l’algorithme k-means"></canvas>
+<p id="info" style="margin:.6rem 0 0;color:var(--mut);font-size:.9rem"></p>
+</div>
+<div class="stats">
+<div><b>4</b><span>domaines : ML, NLP, vision, MLOps</span></div>
+<div><b>Python</b><span>langage principal</span></div>
+<div><b>De bout en bout</b><span>données, modèle, déploiement</span></div>
+</div>
+</section>
+
+<!-- Contenu de la page apropos. -->
+<section id="apropos" hidden>
+<h2>À propos</h2>
+<div class="ab">
+<div class="mono" aria-hidden="true">ZSS</div>
+<div>
+<p class="lead2">Je transforme des données brutes en décisions utiles, avec des modèles que l’on peut comprendre, tester et maintenir.</p>
+<p>Ingénieure en intelligence artificielle et data science, je travaille sur tout le cycle d’un projet : comprendre le besoin, préparer les données, entraîner et évaluer les modèles, puis les déployer. Je privilégie des solutions simples, mesurées et documentées plutôt que des démonstrations impressionnantes mais fragiles.</p>
+<p>J’aime aussi transmettre : ateliers, articles et accompagnement de jeunes data scientists font partie de mon quotidien.</p>
+<div class="facts"><div><b>Spécialités</b>Machine learning, NLP, vision</div><div><b>Langues</b>Français, anglais</div><div><b>Disponibilité</b>Missions et collaborations</div><div><b>Centres d’intérêt</b>IA responsable, open source, pédagogie</div></div>
+</div></div>
+<h3 class="sec">Ma méthode</h3>
+<p class="sub">Cinq étapes, du besoin à la production. Choisissez une étape pour voir ce que j’y fais.</p>
+<div class="chips" id="stp" role="group" aria-label="Étapes de ma méthode"></div>
+<div class="step" id="stx" aria-live="polite"></div>
+<h3 class="sec">Ce qui guide mon travail</h3>
+<div class="grid" id="vals"></div>
+</section>
+
+<!-- Contenu de la page projets. -->
+<section id="projets" hidden>
+<h2>Projets</h2>
+<p class="sub">Filtrez par domaine, puis ouvrez un projet pour voir le contexte, la méthode et le résultat.</p>
+<div class="chips" id="pf" role="group" aria-label="Filtrer les projets"></div>
+<div class="grid" id="pg"></div>
+</section>
+
+<!-- Contenu de la page competences. -->
+<section id="competences" hidden>
+<h2>Compétences</h2>
+<p class="sub">Choisissez une catégorie pour afficher le niveau de maîtrise.</p>
+<div class="chips" id="sf" role="group" aria-label="Catégories de compétences"></div>
+<div class="sk" id="sg"></div>
+</section>
+
+<!-- Contenu de la page parcours. -->
+<section id="parcours" hidden>
+<h2>Parcours</h2>
+<p class="sub">Formation et expériences, du plus récent au plus ancien.</p>
+<ol class="tl" id="tl"></ol>
+</section>
+
+<!-- Contenu de la page services. -->
+<section id="services" hidden>
+<h2>Services</h2><p class="sub">Je travaille avec des équipes qui veulent passer d’une idée à un modèle fiable en production. Voici comment collaborer.</p>
+<div class="lux"><h3 style="font-size:clamp(1.6rem,4vw,2.4rem);margin-bottom:1.5rem">Quatre façons de collaborer</h3><div class="grid" id="svc"></div></div>
+<h3 class="sec">Une collaboration en quatre temps</h3><ol class="tl" id="stl"></ol>
+<div class="lux"><h3 style="font-size:clamp(1.6rem,4vw,2.4rem);margin-bottom:1.5rem">Trois formats d’intervention</h3><div class="grid" id="fmt"></div></div>
+<h3 class="sec">Questions sur les missions</h3><div id="fq" style="max-width:680px"></div>
+<div class="feat" style="margin-top:3rem;text-align:center"><h3>Un projet en tête ?</h3><p style="margin:.5rem auto 1.2rem">Décrivez votre besoin : je vous réponds avec une proposition claire sous trois jours.</p><a class="btn" style="background:var(--bg);color:var(--ink)" href="contact.html">Demander un devis</a></div>
+</section>
+
+<!-- Contenu de la page actualite. -->
+<section id="actualite" hidden>
+<h2>Actualité</h2>
+<p class="sub">Articles, interventions, publications et veille sur l’IA et la data science.</p>
+<div id="nf"></div>
+<div class="chips" id="nc" role="group" aria-label="Catégories d’actualité"></div>
+<div class="ctl2"><input id="nq" type="search" placeholder="Rechercher un sujet" aria-label="Rechercher une actualité"></div>
+<p class="sub" id="nn" role="status"></p>
+<div id="nl"></div>
+<h3 class="sec">Recevoir la veille</h3>
+<p class="sub">Un e-mail par mois avec les nouveaux articles et les ressources que je recommande.</p>
+<form id="nlf"><label>Adresse e-mail<input type="email" name="e" required autocomplete="email"></label><div><button class="btn" type="submit">S’abonner à la veille</button></div><div class="msg" id="nm" role="status"></div></form>
+</section>
+
+<!-- Contenu de la page contact. -->
+<section id="contact" hidden>
+<h2>Contact</h2>
+<p class="sub">Un projet, une collaboration, une question ? Écrivez-moi.</p>
+<form id="cf">
+<label>Nom<input name="n" required autocomplete="name"></label>
+<label>Motif<select name="o"><option>Proposition de projet</option><option>Collaboration</option><option>Recrutement</option><option>Autre question</option></select></label>
+<label>Adresse e-mail<input name="e" type="email" required autocomplete="email"></label>
+<label>Message<textarea name="m" rows="5" required></textarea></label>
+<div><button class="btn" type="submit">Envoyer le message</button></div>
+<div class="msg" id="msg" role="status"></div>
+</form>
+</section>
+</main>
+<div class="fw" aria-hidden="true"><svg viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0 20Q150 0 300 20T600 20T900 20T1200 20V40H0z"/></svg></div>
+<!-- Pied de page commun aux rubriques. -->
+<footer id="ft"><div class="fi"><div><b class="fl">Zita SAMBA SABU</b><p>Ingénieure IA & Data Science : des modèles clairs, fiables et utiles.</p></div><nav aria-label="Liens du pied de page"><a href="accueil.html">Accueil</a><a href="projets.html">Projets</a><a href="services.html">Services</a><a href="actualite.html">Actualité</a><a href="contact.html">Contact</a></nav><button class="up" type="button" id="up2" aria-label="Retour en haut">↑</button></div><div class="mq" aria-hidden="true"><div id="fmq"></div></div><p class="fc">© 2026 Zita SAMBA SABU · Ingénierie IA & Data Science</p></footer>
+
+<script src="js/site.js"></script>
+</body>
+</html>
