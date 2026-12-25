@@ -137,27 +137,6 @@ const setPh=u=>{$('#ph').innerHTML=`<img src='${u}' alt='Portrait de Zita SAMBA 
 try{const s=localStorage.getItem('zph');if(s)setPh(s)}catch(e){}
 $('#up').onclick=()=>$('#fi').click();
 $('#fi').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const s=Math.min(1,700/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);const u=c.toDataURL('image/jpeg',.85);setPh(u);try{localStorage.setItem('zph',u)}catch(x){}};im.src=URL.createObjectURL(f)};
-/* toile d’araignée */
-const cvw=document.createElement('canvas');cvw.id='web';cvw.setAttribute('aria-hidden','true');document.body.prepend(cvw);
-const wx=cvw.getContext('2d');let ww,wh,webs=[],mx=-999,my=-999,sv=0,ly=scrollY;
-function mkWeb(cx,cy,R,a0,a1){const n=[];for(let r=1;r<=8;r++){const row=[];for(let k=0;k<=9;k++){const a=a0+(a1-a0)*k/9,d=R*r/8;row.push({bx:cx+Math.cos(a)*d,by:cy+Math.sin(a)*d,ox:0,oy:0})}n.push(row)}return{cx,cy,n}}
-function rs(){const d=devicePixelRatio||1;ww=innerWidth;wh=innerHeight;cvw.width=ww*d;cvw.height=wh*d;wx.setTransform(d,0,0,d,0,0);const R=Math.max(180,Math.min(520,Math.min(ww,wh)*.7));webs=[mkWeb(ww,0,R,Math.PI/2,Math.PI),mkWeb(0,wh,R,1.5*Math.PI,2*Math.PI)];dw()}
-function dw(){wx.clearRect(0,0,ww,wh);sv+=((scrollY-ly)-sv)*.15;ly=scrollY;const cs=getComputedStyle(document.documentElement);wx.strokeStyle=cs.getPropertyValue('--mut');wx.lineWidth=1.2;wx.globalAlpha=.5;
-webs.forEach(w=>{const sg=w===webs[0]?1:-1;wx.save();wx.translate(w.cx,w.cy);wx.rotate(sg*(Math.sin(scrollY*.003)*.2+sv*.006));const sc=1+Math.min(Math.abs(sv),60)*.004;wx.scale(sc,sc);wx.translate(-w.cx,-w.cy);w.n.forEach(row=>row.forEach(p=>{const dx=p.bx-mx,dy=p.by-my,d=Math.hypot(dx,dy),f=Math.max(0,1-d/230);const t=performance.now()/1000,s=Math.hypot(p.bx-w.cx,p.by-w.cy)/55*(1+.7*Math.sin(t*.5)),kv=Math.max(-60,Math.min(60,sv));p.ox+=(dx/(d||1)*f*48+Math.sin(t*1.8+p.bx*.012+p.by*.01+scrollY*.004)*s*3.2-p.ox)*.1;p.oy+=(dy/(d||1)*f*48+Math.cos(t*1.5+p.by*.012-p.bx*.008)*s*2.6-kv*s*.45-p.oy)*.1}));
-for(let k=0;k<=9;k++){wx.beginPath();wx.moveTo(w.cx,w.cy);w.n.forEach(row=>{const p=row[k];wx.lineTo(p.bx+p.ox,p.by+p.oy)});wx.stroke()}
-w.n.forEach(row=>{wx.beginPath();row.forEach((p,k)=>{const x=p.bx+p.ox,y=p.by+p.oy;if(!k){wx.moveTo(x,y)}else{const q=row[k-1],qx=q.bx+q.ox,qy=q.by+q.oy,cx2=(x+qx)/2,cy2=(y+qy)/2;wx.quadraticCurveTo(cx2+(w.cx-cx2)*.14,cy2+(w.cy-cy2)*.14,x,y)}});wx.stroke()});
-const T=performance.now()/1000;wx.shadowColor='#d9b875';
-for(let k=0;k<=9;k++){const u=(T*.2+scrollY*.0008+k*.37)%1,[x,y]=pos(w,k,u);wx.globalAlpha=.95*Math.sin(Math.PI*u);wx.shadowBlur=10;wx.fillStyle='#d9b875';wx.beginPath();wx.arc(x,y,2.4,0,7);wx.fill()}
-for(let r=2;r<8;r+=2)for(let k=1;k<9;k+=2){const p=w.n[r][k];wx.globalAlpha=.3+.4*Math.sin(T*2.2+k*1.7+r);wx.shadowBlur=6;wx.fillStyle='#c9a45c';wx.beginPath();wx.arc(p.bx+p.ox,p.by+p.oy,2,0,7);wx.fill()}
-wx.shadowBlur=0;if(w===webs[0]){const pr=Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)),q=Math.min(.95,.12+pr*.83+.04*Math.sin(T*2)),[x,y]=pos(w,4,q),[x2,y2]=pos(w,4,Math.min(.999,q+.02));wx.globalAlpha=1;spider(x,y,T,Math.atan2(y2-y,x2-x)+(sv<-.5?Math.PI:0)+Math.PI/2,cs.getPropertyValue('--ink'))}
-wx.globalAlpha=.5;wx.restore()})}
-function pos(w,k,u){const ri=Math.min(7,Math.floor(u*8)),fr=u*8-ri,a=w.n[ri][k],b=ri?w.n[ri-1][k]:{bx:w.cx,by:w.cy,ox:0,oy:0};return[b.bx+b.ox+(a.bx+a.ox-b.bx-b.ox)*fr,b.by+b.oy+(a.by+a.oy-b.by-b.oy)*fr]}
-function spider(x,y,T,dir,col){wx.save();wx.translate(x,y);wx.rotate(dir);wx.scale(1.5,1.5);wx.strokeStyle=wx.fillStyle=col;wx.lineWidth=1.3;for(let i=0;i<4;i++)for(const s of[-1,1]){const a=Math.sin(T*8+i*1.6)*.35;wx.beginPath();wx.moveTo(0,(i-1.5)*2.2);wx.quadraticCurveTo(s*8,(i-1.5)*5-4+a*6,s*13,(i-1.5)*7+a*10);wx.stroke()}wx.beginPath();wx.ellipse(0,3,4.5,6.5,0,0,7);wx.fill();wx.beginPath();wx.arc(0,-5,3.2,0,7);wx.fill();wx.restore()}
-function lp(){dw();requestAnimationFrame(lp)}
-addEventListener('resize',rs);rs();
-addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;if(rm)return;const p=$('#ph');if(p)p.style.transform=`rotateY(${(e.clientX/innerWidth-.5)*14}deg) rotateX(${-(e.clientY/innerHeight-.5)*10}deg)`});
-document.addEventListener('pointerleave',()=>{mx=my=-999});
-if(!rm)lp();
 /* jeux */
 const rec=k=>{try{return +localStorage.getItem('zb'+k)||0}catch(e){return 0}};
 const upd=(k,s,low)=>{let b=rec(k);if(!b||(low?s<b:s>b)){b=s;try{localStorage.setItem('zb'+k,b)}catch(e){}}return b};
@@ -484,16 +463,6 @@ function setLang(l,save){LG=l;document.documentElement.lang=l;walk(document.body
 $$('#lg button').forEach(b=>b.onclick=()=>setLang(b.dataset.l,1));
 let sl=null;try{sl=localStorage.getItem('zlg')}catch(e){}
 if(sl==='en')setLang('en');
-/* réseau de particules sur tout le site */
-const psc=document.createElement('canvas');psc.id='net';psc.setAttribute('aria-hidden','true');$('#web').after(psc);
-const psx=psc.getContext('2d');let psp=[],pw=0,ph=0;
-function psr(){const d=devicePixelRatio||1;pw=innerWidth;ph=innerHeight;psc.width=pw*d;psc.height=ph*d;psx.setTransform(d,0,0,d,0,0);psp=Array.from({length:Math.min(90,Math.round(pw*ph/20000))},()=>({x:Math.random()*pw,y:Math.random()*ph,vx:(Math.random()-.5)*.45,vy:(Math.random()-.5)*.45}))}
-function psd(){psx.clearRect(0,0,pw,ph);psx.strokeStyle=psx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--acc');psx.lineWidth=1;
-psp.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>pw)p.vx*=-1;if(p.y<0||p.y>ph)p.vy*=-1;psx.globalAlpha=.55;psx.beginPath();psx.arc(p.x,p.y,2,0,7);psx.fill();
-for(let j=i+1;j<psp.length;j++){const q=psp[j],dq=Math.hypot(p.x-q.x,p.y-q.y);if(dq<125){psx.globalAlpha=(1-dq/125)*.3;psx.beginPath();psx.moveTo(p.x,p.y);psx.lineTo(q.x,q.y);psx.stroke()}}
-const dm=Math.hypot(p.x-mx,p.y-my);if(dm<170){psx.globalAlpha=(1-dm/170)*.7;psx.beginPath();psx.moveTo(p.x,p.y);psx.lineTo(mx,my);psx.stroke();p.x+=(mx-p.x)*.012;p.y+=(my-p.y)*.012}});
-if(!rm)requestAnimationFrame(psd)}
-addEventListener('resize',psr);psr();psd();
 /* révélation au défilement */
 document.querySelectorAll('h2,.sub,.card,.nw,.tl li,.sk .r,.facts,.step,.feat,.lab,.stats div,.kp>div,details,h3.sec,.mq,.mono').forEach(e=>e.classList.add('rv'));
 gen();route();
